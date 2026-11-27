@@ -1,0 +1,17 @@
+{
+  "note": "2024년 7월 CSV 분석 기반. 관측 2건: 7/21(~10,000명→40분), 7/20(~20,000명→70분)",
+  "KSPO_DOME": {
+    "default": {
+      "end_p25": 130,
+      "end_p75": 145
+    },
+    "exit_formula": {
+      "type": "linear",
+      "note": "exit_p25 = 10 + (audience/1000) × 2.5  /  exit_p75 = 15 + (audience/1000) × 3.5",
+      "intercept_p25": 10,
+      "intercept_p75": 15,
+      "slope_p25": 2.5,
+      "slope_p75": 3.5
+    }
+  }
+}

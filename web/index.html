@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>올팍 귀가시계</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.6 system-ui,-apple-system,"Malgun Gothic",sans-serif;background:#f4f5f8;color:#1a1a2e;min-height:100vh}
+header{background:#1a1a2e;color:#fff;padding:16px 20px;position:sticky;top:0;z-index:10}
+header h1{font-size:18px;font-weight:700;letter-spacing:-.3px}
+header p{font-size:12px;opacity:.6;margin-top:2px}
+
+.container{max-width:600px;margin:0 auto;padding:16px}
+
+/* 스텝 카드 */
+.card{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.step-label{font-size:11px;font-weight:700;color:#6c63ff;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.card h2{font-size:15px;font-weight:700;margin-bottom:14px;color:#1a1a2e}
+
+/* 공연 목록 */
+.concert-list{display:flex;flex-direction:column;gap:8px}
+.concert-item{border:2px solid #eee;border-radius:10px;padding:12px 14px;cursor:pointer;transition:all .15s}
+.concert-item:hover{border-color:#6c63ff;background:#f8f7ff}
+.concert-item.selected{border-color:#6c63ff;background:#f0eeff}
+.concert-name{font-size:14px;font-weight:600;margin-bottom:3px}
+.concert-meta{font-size:12px;color:#888;display:flex;gap:8px}
+.audience-badge{background:#fff3e0;color:#e65100;padding:1px 7px;border-radius:10px;font-size:11px;font-weight:600}
+
+/* 역 선택 */
+.station-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.station-btn{border:2px solid #eee;border-radius:10px;padding:12px;cursor:pointer;background:#fff;transition:all .15s;text-align:left}
+.station-btn:hover{border-color:#6c63ff}
+.station-btn.selected{border-color:#6c63ff;background:#f0eeff}
+.station-name{font-size:14px;font-weight:700}
+.station-type{font-size:11px;color:#888;margin-top:2px}
+.station-travel{font-size:11px;color:#6c63ff;margin-top:4px;font-weight:600}
+
+/* 타임라인 */
+.timeline{position:relative;padding-left:24px;margin:4px 0}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:#e0e0e0}
+.tl-row{position:relative;margin-bottom:16px}
+.tl-dot{position:absolute;left:-24px;top:4px;width:14px;height:14px;border-radius:50%;border:2px solid #6c63ff;background:#fff}
+.tl-dot.filled{background:#6c63ff}
+.tl-dot.arrival{background:#00c853;border-color:#00c853}
+.tl-label{font-size:12px;color:#888;margin-bottom:2px}
+.tl-time{font-size:17px;font-weight:700;color:#1a1a2e}
+.tl-time span{font-size:13px;color:#6c63ff;font-weight:600}
+.tl-range{font-size:12px;color:#888;margin-top:1px}
+
+/* 판정 */
+.judge-box{border-radius:12px;padding:14px 16px;margin-bottom:12px;text-align:center}
+.judge-box.여유{background:#e8f5e9;border:2px solid #4caf50}
+.judge-box.빠듯{background:#fffde7;border:2px solid #ffc107}
+.judge-box.불가{background:#ffebee;border:2px solid #f44336}
+.judge-label{font-size:22px;font-weight:800;margin-bottom:4px}
+.judge-label.여유{color:#2e7d32}
+.judge-label.빠듯{color:#f57f17}
+.judge-label.불가{color:#c62828}
+.judge-desc{font-size:13px;color:#555}
+
+/* 승차권 입력 */
+.ticket-row{display:flex;gap:8px;align-items:flex-end;margin-bottom:12px}
+.ticket-row label{font-size:13px;color:#555;display:block;margin-bottom:4px}
+.ticket-row input{padding:10px 12px;border:2px solid #ddd;border-radius:8px;font-size:16px;width:120px}
+.ticket-row input:focus{outline:none;border-color:#6c63ff}
+.btn-judge{background:#6c63ff;color:#fff;border:0;border-radius:8px;padding:11px 20px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.btn-judge:hover{background:#574ee0}
+
+/* 탑승 가능 편 */
+.train-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.train-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #eee;border-radius:8px;background:#fafafa}
+.train-item.ok{background:#f1f8e9;border-color:#aed581}
+.train-item.last{border-color:#ff8a65;background:#fff3e0}
+.train-dep{font-size:16px;font-weight:700;color:#1a1a2e}
+.train-dest{font-size:13px;color:#555}
+.train-type{font-size:11px;background:#e8eaf6;color:#3949ab;padding:2px 7px;border-radius:8px;font-weight:600}
+.train-arr{font-size:12px;color:#888}
+.dummy-notice{font-size:11px;color:#ff9800;background:#fff8e1;padding:5px 10px;border-radius:6px;margin-bottom:8px}
+
+/* 버튼 */
+.btn-secondary{background:#f0eeff;color:#6c63ff;border:0;border-radius:8px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer;width:100%;margin-top:8px}
+.btn-secondary:hover{background:#e3deff}
+
+.hidden{display:none}
+
+/* 목적지 선택 */
+.dest-select{width:100%;padding:10px 12px;border:2px solid #ddd;border-radius:8px;font-size:14px;margin-bottom:12px}
+.dest-select:focus{outline:none;border-color:#6c63ff}
+</style>
+</head>
+<body>
+<header>
+  <h1>올팍 귀가시계 🏟</h1>
+  <p>공연 후 역 도착 예상 시각 · 탑승 판정</p>
+</header>
+
+<div class="container">
+
+  <!-- STEP 1: 공연 선택 -->
+  <div class="card" id="step1">
+    <div class="step-label">Step 1</div>
+    <h2>공연을 선택하세요</h2>
+    <div class="concert-list" id="concertList">
+      <p style="color:#aaa;font-size:13px">공연 목록 불러오는 중…</p>
+    </div>
+  </div>
+
+  <!-- STEP 2: 출발역 선택 -->
+  <div class="card hidden" id="step2">
+    <div class="step-label">Step 2</div>
+    <h2>어디서 출발하시나요?</h2>
+    <div class="station-grid" id="stationGrid"></div>
+  </div>
+
+  <!-- STEP 3: 타임라인 -->
+  <div class="card hidden" id="step3">
+    <div class="step-label">Step 3</div>
+    <h2 id="timelineTitle">역 도착 예상</h2>
+    <div class="timeline" id="timeline"></div>
+  </div>
+
+  <!-- STEP 4: 판정 / 탑승 가능 편 -->
+  <div class="card hidden" id="step4">
+    <div class="step-label">Step 4</div>
+    <h2>내 승차권으로 탑승할 수 있나요?</h2>
+
+    <div class="ticket-row">
+      <div>
+        <label>승차권 출발 시각</label>
+        <input type="time" id="ticketTime" value="22:00">
+      </div>
+      <button class="btn-judge" onclick="doJudge()">판정하기</button>
+    </div>
+
+    <div id="judgeResult" class="hidden"></div>
+
+    <button class="btn-secondary" onclick="showTrains()">승차권 없음 — 탑승 가능한 편 보기</button>
+  </div>
+
+  <!-- STEP 5: 탑승 가능 편 -->
+  <div class="card hidden" id="step5">
+    <div class="step-label">탑승 가능 편</div>
+    <div class="dummy-notice">⚠ TAGO API 연결 전 더미 시간표입니다. 실제 시간표와 다를 수 있습니다.</div>
+    <div>
+      <label style="font-size:13px;color:#555;display:block;margin-bottom:6px">목적지</label>
+      <select class="dest-select" id="destSelect" onchange="renderTrains()"></select>
+    </div>
+    <div class="train-list" id="trainList"></div>
+  </div>
+
+</div>
+
+<script>
+// ── 데이터 ──────────────────────────────────────────────────────────
+let CONCERTS = [], STATIONS = [], TIMETABLE = {}, TRAINS = {};
+let selConcert = null, selStation = null;
+
+async function loadAll() {
+  // JSON 파일 로드 (로컬 서버 필요) — 실패 시 더미 사용
+  const load = async (path, fallback) => {
+    try { return await (await fetch(path)).json(); }
+    catch { return fallback; }
+  };
+
+  CONCERTS  = await load('../data/processed/concert_days.json', DUMMY_CONCERTS);
+  STATIONS  = await load('../data/processed/stations.json',     DUMMY_STATIONS);
+  TIMETABLE = await load('../data/processed/timetable.json',    DUMMY_TIMETABLE);
+  TRAINS    = await load('../data/transit/trains_dummy.json',   DUMMY_TRAINS);
+
+  // 2025년 실제 공연 표시 (최신순 10개)
+  const real2025 = CONCERTS.filter(c => c.date.startsWith('2025') && !c.dummy);
+  CONCERTS = real2025.sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10);
+  if (!CONCERTS.length) CONCERTS = DUMMY_CONCERTS;
+
+  renderConcerts();
+  renderStations();
+}
+
+// ── 더미 데이터 (JSON 로드 실패 시 폴백) ──────────────────────────
+const DUMMY_CONCERTS = [
+  { date: "2025-12-05", concert_name: "2025 god CONCERT < ICONIC BOX >", start_hour: "19:00", audience: 20004 },
+  { date: "2025-12-06", concert_name: "2025 god CONCERT < ICONIC BOX >", start_hour: "17:00", audience: 23004 },
+  { date: "2025-12-07", concert_name: "2025 손태진 전국투어 콘서트",          start_hour: "15:00", audience: 3000  },
+];
+const DUMMY_STATIONS = [
+  { id: "suseo",     name: "수서역",       type: "SRT",   travel_min: 18 },
+  { id: "dongseoul", name: "동서울터미널",  type: "고속버스", travel_min: 32 },
+  { id: "seoul",     name: "서울역",       type: "KTX",   travel_min: 42 },
+  { id: "yongsan",   name: "용산역",       type: "KTX",   travel_min: 38 },
+];
+const DUMMY_TIMETABLE = {
+  KSPO_DOME: {
+    default: { end_p25:130, end_p75:145 },
+    exit_formula: { type:'linear', intercept_p25:10, intercept_p75:15, slope_p25:2.5, slope_p75:3.5 }
+  }
+};
+const DUMMY_TRAINS = { suseo:[], dongseoul:[], seoul:[], yongsan:[] };
+
+// ── 유틸 ─────────────────────────────────────────────────────────
+function toMin(t) {
+  if (!t) return null;
+  const s = t.replace(':', '');
+  return parseInt(s.slice(0,2)) * 60 + parseInt(s.slice(2,4));
+}
+function toHHMM(m) {
+  const h = Math.floor(((m % 1440) + 1440) % 1440 / 60);
+  const mm = ((m % 1440) + 1440) % 1440 % 60;
+  return `${String(h).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;
+}
+function calcExit(audience) {
+  const dome = TIMETABLE.KSPO_DOME || DUMMY_TIMETABLE.KSPO_DOME;
+  const f = dome.exit_formula;
+  const a = (audience || 0) / 1000;
+  return {
+    p25: Math.round(f.intercept_p25 + a * f.slope_p25),
+    p75: Math.round(f.intercept_p75 + a * f.slope_p75),
+  };
+}
+function predict(concert, station) {
+  const t = (TIMETABLE.KSPO_DOME || DUMMY_TIMETABLE.KSPO_DOME).default;
+  const exit = calcExit(concert.audience);
+  const start = toMin(concert.start_hour);
+  const travel = station.travel_min;
+  return {
+    end_early:     toHHMM(start + t.end_p25),
+    end_late:      toHHMM(start + t.end_p75),
+    exit_early:    toHHMM(start + t.end_p25 + exit.p25),
+    exit_late:     toHHMM(start + t.end_p75 + exit.p75),
+    arr_early:     toHHMM(start + t.end_p25 + exit.p25 + travel),
+    arr_late:      toHHMM(start + t.end_p75 + exit.p75 + travel),
+    arr_early_min: start + t.end_p25 + exit.p25 + travel,
+    arr_late_min:  start + t.end_p75 + exit.p75 + travel,
+    exit_min_p25:  exit.p25,
+    exit_min_p75:  exit.p75,
+  };
+}
+
+// ── 렌더 ─────────────────────────────────────────────────────────
+function renderConcerts() {
+  const el = document.getElementById('concertList');
+  el.innerHTML = '';
+  CONCERTS.forEach((c, i) => {
+    const d = new Date(c.date);
+    const dow = ['일','월','화','수','목','금','토'][d.getDay()];
+    const aud = c.audience ? c.audience.toLocaleString() + '명' : '';
+    const div = document.createElement('div');
+    div.className = 'concert-item';
+    div.innerHTML = `
+      <div class="concert-name">${c.concert_name}</div>
+      <div class="concert-meta">
+        <span>${c.date} (${dow}) ${c.start_hour}</span>
+        ${aud ? `<span class="audience-badge">관람객 ${aud}</span>` : ''}
+      </div>`;
+    div.onclick = () => selectConcert(i, div);
+    el.appendChild(div);
+  });
+}
+function selectConcert(i, el) {
+  document.querySelectorAll('.concert-item').forEach(x => x.classList.remove('selected'));
+  el.classList.add('selected');
+  selConcert = CONCERTS[i];
+  document.getElementById('step2').classList.remove('hidden');
+  document.getElementById('step2').scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+function renderStations() {
+  const el = document.getElementById('stationGrid');
+  el.innerHTML = '';
+  STATIONS.forEach((s, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'station-btn';
+    btn.innerHTML = `
+      <div class="station-name">${s.name}</div>
+      <div class="station-type">${s.type}</div>
+      <div class="station-travel">🚇 올림픽공원에서 약 ${s.travel_min}분</div>`;
+    btn.onclick = () => selectStation(i, btn);
+    el.appendChild(btn);
+  });
+}
+function selectStation(i, el) {
+  document.querySelectorAll('.station-btn').forEach(x => x.classList.remove('selected'));
+  el.classList.add('selected');
+  selStation = STATIONS[i];
+  renderTimeline();
+  document.getElementById('step3').classList.remove('hidden');
+  document.getElementById('step4').classList.remove('hidden');
+  document.getElementById('step3').scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+function renderTimeline() {
+  if (!selConcert || !selStation) return;
+  const p = predict(selConcert, selStation);
+  document.getElementById('timelineTitle').textContent =
+    `${selStation.name} 도착 예상`;
+
+  document.getElementById('timeline').innerHTML = `
+    <div class="tl-row">
+      <div class="tl-dot filled"></div>
+      <div class="tl-label">공연 시작</div>
+      <div class="tl-time">${selConcert.start_hour}</div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-dot"></div>
+      <div class="tl-label">공연 종료 예상</div>
+      <div class="tl-time">${p.end_early} <span>~ ${p.end_late}</span></div>
+      <div class="tl-range">공연 시작 후 약 2시간~2시간 20분</div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-dot"></div>
+      <div class="tl-label">퇴장 완료 예상</div>
+      <div class="tl-time">${p.exit_early} <span>~ ${p.exit_late}</span></div>
+      <div class="tl-range">관람객 ${selConcert.audience?.toLocaleString() || '-'}명 기준 퇴장 ${p.exit_min_p25}~${p.exit_min_p75}분 소요 예상</div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-dot arrival"></div>
+      <div class="tl-label">${selStation.name} 도착 예상</div>
+      <div class="tl-time" style="color:#00a854">${p.arr_early} <span style="color:#00a854">~ ${p.arr_late}</span></div>
+      <div class="tl-range">올림픽공원 → ${selStation.name} 약 ${selStation.travel_min}분</div>
+    </div>`;
+}
+
+// ── 판정 ─────────────────────────────────────────────────────────
+function doJudge() {
+  if (!selConcert || !selStation) return;
+  const p   = predict(selConcert, selStation);
+  const dep = toMin(document.getElementById('ticketTime').value.replace(':', ''));
+  const margin = 10;
+
+  let verdict, desc, color;
+  if (dep >= p.arr_late_min + margin) {
+    verdict = '여유'; color = '여유';
+    desc = `${selStation.name} 도착(최대 ${p.arr_late}) 후 ${margin}분 이상 여유가 있습니다. 당일 귀가 가능합니다.`;
+  } else if (dep < p.arr_early_min) {
+    verdict = '불가'; color = '불가';
+    desc = `승차권 출발(${toHHMM(dep)})이 역 도착 예상(${p.arr_early}~) 보다 이릅니다. 숙박 또는 다음 편을 권장합니다.`;
+  } else {
+    verdict = '빠듯'; color = '빠듯';
+    const needLeave = toHHMM(dep - selStation.travel_min - 10);
+    desc = `공연 종료 전 약 <strong>${needLeave}</strong>쯤 자리에서 나와야 합니다. 앵콜 전 퇴장이 필요할 수 있습니다.`;
+  }
+
+  const el = document.getElementById('judgeResult');
+  el.className = '';
+  el.innerHTML = `
+    <div class="judge-box ${color}">
+      <div class="judge-label ${color}">${verdict}</div>
+      <div class="judge-desc">${desc}</div>
+    </div>`;
+  el.classList.remove('hidden');
+}
+
+// ── 탑승 가능 편 ─────────────────────────────────────────────────
+function showTrains() {
+  if (!selStation) return;
+  const step5 = document.getElementById('step5');
+  step5.classList.remove('hidden');
+  step5.scrollIntoView({ behavior:'smooth', block:'nearest' });
+
+  // 목적지 목록
+  const trains = TRAINS[selStation.id] || [];
+  const dests = [...new Set(trains.map(t => t.dest))];
+  const sel = document.getElementById('destSelect');
+  sel.innerHTML = dests.map(d => `<option value="${d}">${d}</option>`).join('');
+  renderTrains();
+}
+function renderTrains() {
+  if (!selStation || !selConcert) return;
+  const p = predict(selConcert, selStation);
+  const arrMin = p.arr_early_min;
+  const dest = document.getElementById('destSelect').value;
+  const trains = (TRAINS[selStation.id] || []).filter(t => t.dest === dest);
+
+  const el = document.getElementById('trainList');
+  if (!trains.length) {
+    el.innerHTML = '<p style="color:#aaa;font-size:13px;padding:10px 0">해당 목적지 편성 없음</p>';
+    return;
+  }
+
+  // 탑승 가능 여부 판정
+  const margin = 10;
+  let lastOk = null;
+  const rows = trains.map(t => {
+    const depMin = toMin(t.dep);
+    const canBoard = depMin >= arrMin + margin;
+    return { ...t, depMin, canBoard };
+  });
+  rows.forEach((r, i) => { if (r.canBoard) lastOk = i; });
+
+  el.innerHTML = rows.map((t, i) => {
+    const cls = !t.canBoard ? '' : i === lastOk ? 'last' : 'ok';
+    const badge = i === lastOk ? '막차' : (t.canBoard ? '탑승 가능' : '');
+    return `
+      <div class="train-item ${cls}">
+        <div>
+          <span class="train-dep">${t.dep.slice(0,2)}:${t.dep.slice(2,4)}</span>
+          <span class="train-dest" style="margin-left:8px">${t.dest}</span>
+          ${badge ? `<span style="margin-left:6px;font-size:11px;font-weight:700;color:${i===lastOk?'#e65100':'#2e7d32'}">${badge}</span>` : ''}
+        </div>
+        <div style="text-align:right">
+          <span class="train-type">${t.type}</span>
+          ${t.dummy ? '<div style="font-size:10px;color:#aaa">더미</div>' : ''}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+loadAll();
+</script>
+</body>
+</html>

@@ -1,0 +1,1174 @@
+[
+  {
+    "date": "2025-01-01",
+    "concert_name": "김희재 콘서트 HEERE WE GO",
+    "start_hour": "16:00",
+    "audience": 2700,
+    "hours_active": [
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00"
+    ]
+  },
+  {
+    "date": "2025-01-04",
+    "concert_name": "김희재 콘서트 HEERE WE GO",
+    "start_hour": "16:00",
+    "audience": 2700,
+    "hours_active": [
+      "16:00"
+    ]
+  },
+  {
+    "date": "2025-01-10",
+    "concert_name": "나훈아 2024 고마웠습니다-라스트 콘서트(LAST CONCERT)",
+    "start_hour": "19:00",
+    "audience": 9008,
+    "hours_active": [
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00"
+    ]
+  },
+  {
+    "date": "2025-01-11",
+    "concert_name": "나훈아 2024 고마웠습니다-라스트 콘서트(LAST CONCERT)",
+    "start_hour": "14:00",
+    "audience": 9008,
+    "hours_active": [
+      "14:00",
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00"
+    ]
+  },
+  {
+    "date": "2025-01-12",
+    "concert_name": "나훈아 2024 고마웠습니다-라스트 콘서트(LAST CONCERT)",
+    "start_hour": "14:00",
+    "audience": 9008,
+    "hours_active": [
+      "14:00",
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00"
+    ]
+  },
+  {
+    "date": "2025-01-17",
+    "concert_name": "GFRIEND 10th Anniversary < Season of Memories >",
+    "start_hour": "19:00",
+    "audience": 5654,
+    "hours_active": [
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00",
+      "23:00"
+    ]
+  },
+  {
+    "date": "2025-01-18",
+    "concert_name": "GFRIEND 10th Anniversary < Season of Memories >",
+    "start_hour": "17:00",
+    "audience": 13454,
+    "hours_active": [
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00"
+    ]
+  },
+  {
+    "date": "2025-01-19",
+    "concert_name": "2025 DAVICHI CONCERT 〈A Stitch in Time〉",
+    "start_hour": "16:00",
+    "audience": 13454,
+    "hours_active": [
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00"
+    ]
+  },
+  {
+    "date": "2025-01-25",
+    "concert_name": "2025 SUHO CONCERT 〈SU:HOMME〉 ENCORE",
+    "start_hour": "19:00",
+    "audience": 14860,
+    "hours_active": [
+      "19:00",
+      "20:00",
+      "21:00"
+    ]
+  },
+  {
+    "date": "2025-01-26",
+    "concert_name": "2025 SUHO CONCERT 〈SU:HOMME〉 ENCORE",
+    "start_hour": "15:00",
+    "audience": 3300,
+    "hours_active": [
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00"
+    ]
+  },
+  {
+    "date": "2025-01-31",
+    "concert_name": "THE BOYZ FAN-CON 〈THE B LAND〉",
+    "start_hour": "18:00",
+    "audience": 8600,
+    "hours_active": [
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00"
+    ]
+  },
+  {
+    "date": "2025-02-01",
+    "concert_name": "THE BOYZ FAN-CON 〈THE B LAND〉",
+    "start_hour": "16:00",
+    "audience": 8600,
+    "hours_active": [
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00"
+    ]
+  },
+  {
+    "date": "2025-02-07",
+    "concert_name": "2025 검정치마 단독공연 SONGS TO BRING YOU HOME",
+    "start_hour": "19:00",
+    "audience": 5152,
+    "hours_active": [
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00",
+      "23:00"
+    ]
+  },
+  {
+    "date": "2025-02-08",
+    "concert_name": "2025 황영웅 앨범 발매 쇼케이스 PANORAMA : SHOWKING",
+    "start_hour": "16:00",
+    "audience": 9000,
+    "hours_active": [
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00"
+    ]
+  },
+  {
+    "date": "2025-02-09",
+    "concert_name": "2025 황영웅 앨범 발매 쇼케이스 PANORAMA : SHOWKING",
+    "start_hour": "16:00",
+    "audience": 11052,
+    "hours_active": [
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00"
+    ]
+  },
+  {
+    "date": "2025-02-14",
+    "concert_name": "2025 TWS 1ST FANMEETING 〈42:CLUB〉 IN SEOUL",
+    "start_hour": "18:00",
+    "audience": 3000,
+    "hours_active": [
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00",
+      "23:00"
+    ]
+  },
+  {
+    "date": "2025-02-22",
+    "concert_name": "2025 영탁 단독 콘서트 TAK SHOW3 - 앙코르",
+    "start_hour": "14:00",
+    "audience": 9000,
+    "hours_active": [
+      "14:00",
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00"
+    ]
+  },
+  {
+    "date": "2025-02-23",
+    "concert_name": "2025 영탁 단독 콘서트 TAK SHOW3 - 앙코르",
+    "start_hour": "14:00",
+    "audience": 9000,
+    "hours_active": [
+      "14:00",
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00"
+    ]
+  },
+  {
+    "date": "2025-03-02",
+    "concert_name": "j-hope Tour HOPE ON THE STAGE in SEOUL",
+    "start_hour": "16:00",
+    "audience": 11575,
+    "hours_active": [
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00"
+    ]
+  },
+  {
+    "date": "2025-03-06",
+    "concert_name": "KEHLANI - CRASH WORLD TOUR in Seoul",
+    "start_hour": "19:00",
+    "audience": 4382,
+    "hours_active": [
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00",
+      "23:00"
+    ]
+  },
+  {
+    "date": "2025-03-09",
+    "concert_name": "TAEYEON CONCERT - The TENSE",
+    "start_hour": "16:00",
+    "audience": 9067,
+    "hours_active": [
+      "16:00",
+      "17:00",
+      "18:00"
+    ]
+  },
+  {
+    "date": "2025-03-15",
+    "concert_name": "2025년 이승환 콘서트 〈HEAVEN〉 - 서울",
+    "start_hour": "17:00",
+    "audience": 11800,
+    "hours_active": [
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00"
+    ]
+  },
+  {
+    "date": "2025-03-16",
+    "concert_name": "2025년 이승환 콘서트 〈HEAVEN〉 - 서울",
+    "start_hour": "16:00",
+    "audience": 11800,
+    "hours_active": [
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00"
+    ]
+  },
+  {
+    "date": "2025-03-23",
+    "concert_name": "2025 NCT WISH ASIA TOUR LOG in SEOUL",
+    "start_hour": "15:00",
+    "audience": 3200,
+    "hours_active": [
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00"
+    ]
+  },
+  {
+    "date": "2025-03-28",
+    "concert_name": "정동원棟동 이야기話화 3rd 전국투어 콘서트 - 서울",
+    "start_hour": "18:00",
+    "audience": 2700,
+    "hours_active": [
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00"
+    ]
+  },
+  {
+    "date": "2025-03-30",
+    "concert_name": "〈미스터트롯3〉 전국투어 콘서트",
+    "start_hour": "12:00",
+    "audience": 2800,
+    "hours_active": [
+      "12:00"
+    ]
+  },
+  {
+    "date": "2025-04-05",
+    "concert_name": "EUNHYUK LIVE TOUR 2025 -Limitless: Time- Special in SEOUL",
+    "start_hour": "17:00",
+    "audience": 12800,
+    "hours_active": [
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00"
+    ]
+  },
+  {
+    "date": "2025-04-06",
+    "concert_name": "EUNHYUK LIVE TOUR 2025 -Limitless: Time- Special in SEOUL",
+    "start_hour": "16:00",
+    "audience": 12800,
+    "hours_active": [
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00"
+    ]
+  },
+  {
+    "date": "2025-04-13",
+    "concert_name": "2025 STAYC TOUR STAY TUNED",
+    "start_hour": "16:00",
+    "audience": 11160,
+    "hours_active": [
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00"
+    ]
+  },
+  {
+    "date": "2025-04-18",
+    "concert_name": "2025 ZEROBASEONE FAN-CON［BLUE MANSION］",
+    "start_hour": "19:00",
+    "audience": 6000,
+    "hours_active": [
+      "19:00",
+      "20:00",
+      "21:00"
+    ]
+  },
+  {
+    "date": "2025-04-26",
+    "concert_name": "2024-25 TAEMIN WORLD TOUR [Ephemeral Gaze] Finale",
+    "start_hour": "16:00",
+    "audience": 8550,
+    "hours_active": [
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00"
+    ]
+  },
+  {
+    "date": "2025-04-27",
+    "concert_name": "2024-25 TAEMIN WORLD TOUR [Ephemeral Gaze] Finale",
+    "start_hour": "15:00",
+    "audience": 8550,
+    "hours_active": [
+      "15:00",
+      "16:00",
+      "17:00"
+    ]
+  },
+  {
+    "date": "2025-05-03",
+    "concert_name": "YUURI ARENA LIVE 2025 at SEOUL",
+    "start_hour": "19:00",
+    "audience": 16000,
+    "hours_active": [
+      "19:00",
+      "20:00",
+      "21:00"
+    ]
+  },
+  {
+    "date": "2025-05-04",
+    "concert_name": "YUURI ARENA LIVE 2025 at SEOUL",
+    "start_hour": "16:00",
+    "audience": 16000,
+    "hours_active": [
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00"
+    ]
+  },
+  {
+    "date": "2025-05-05",
+    "concert_name": "Xdinary Heroes〈Beautiful Mind〉World Tour in SEOUL",
+    "start_hour": "16:00",
+    "audience": 2500,
+    "hours_active": [
+      "16:00"
+    ]
+  },
+  {
+    "date": "2025-05-11",
+    "concert_name": "2025 N.Flying LIVE ＆CON4 : FULL CIRCLE",
+    "start_hour": "15:00",
+    "audience": 4050,
+    "hours_active": [
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00"
+    ]
+  },
+  {
+    "date": "2025-05-16",
+    "concert_name": "DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE in SEOUL",
+    "start_hour": "18:00",
+    "audience": 16000,
+    "hours_active": [
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00",
+      "23:00"
+    ]
+  },
+  {
+    "date": "2025-05-17",
+    "concert_name": "DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE in SEOUL",
+    "start_hour": "17:00",
+    "audience": 18698,
+    "hours_active": [
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00",
+      "23:00"
+    ]
+  },
+  {
+    "date": "2025-05-24",
+    "concert_name": "2025 Jay Park World Tour [Serenades & Body Rolls]",
+    "start_hour": "17:00",
+    "audience": 15613,
+    "hours_active": [
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00"
+    ]
+  },
+  {
+    "date": "2025-05-25",
+    "concert_name": "2025 Jay Park World Tour [Serenades & Body Rolls]",
+    "start_hour": "16:00",
+    "audience": 6113,
+    "hours_active": [
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00"
+    ]
+  },
+  {
+    "date": "2025-05-30",
+    "concert_name": "제17회 서울재즈페스티벌 2025",
+    "start_hour": "10:00",
+    "audience": 15000,
+    "hours_active": [
+      "10:00",
+      "11:00"
+    ]
+  },
+  {
+    "date": "2025-06-01",
+    "concert_name": "제17회 서울재즈페스티벌 2025",
+    "start_hour": "13:00",
+    "audience": 15000,
+    "hours_active": [
+      "13:00",
+      "14:00"
+    ]
+  },
+  {
+    "date": "2025-06-07",
+    "concert_name": "윤종신 전국투어 콘서트 그때 - 서울",
+    "start_hour": "16:00",
+    "audience": 1050,
+    "hours_active": [
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00"
+    ]
+  },
+  {
+    "date": "2025-06-14",
+    "concert_name": "뷰티풀 민트 라이프 2025",
+    "start_hour": "18:00",
+    "audience": 16500,
+    "hours_active": [
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00"
+    ]
+  },
+  {
+    "date": "2025-06-15",
+    "concert_name": "뷰티풀 민트 라이프 2025",
+    "start_hour": "12:00",
+    "audience": 14000,
+    "hours_active": [
+      "12:00",
+      "13:00",
+      "14:00",
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00"
+    ]
+  },
+  {
+    "date": "2025-06-20",
+    "concert_name": "［서울］뮤지컬 번개맨 시즌2 - 여름맞이 특별공연",
+    "start_hour": "10:00",
+    "audience": 400,
+    "hours_active": [
+      "10:00",
+      "11:00",
+      "12:00",
+      "13:00",
+      "18:00",
+      "19:00"
+    ]
+  },
+  {
+    "date": "2025-06-27",
+    "concert_name": "2025 PALMTREE ISLAND 3rd GALA CONCERT",
+    "start_hour": "19:00",
+    "audience": 2173,
+    "hours_active": [
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00"
+    ]
+  },
+  {
+    "date": "2025-06-28",
+    "concert_name": "2025 서울파크뮤직페스티벌",
+    "start_hour": "16:00",
+    "audience": 18000,
+    "hours_active": [
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00",
+      "23:00"
+    ]
+  },
+  {
+    "date": "2025-07-05",
+    "concert_name": "2025 RIIZE CONCERT TOUR [RIIZING LOUD] IN SEOUL",
+    "start_hour": "17:00",
+    "audience": 10000,
+    "hours_active": [
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00"
+    ]
+  },
+  {
+    "date": "2025-07-06",
+    "concert_name": "2025 RIIZE CONCERT TOUR [RIIZING LOUD] IN SEOUL",
+    "start_hour": "15:00",
+    "audience": 10000,
+    "hours_active": [
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00"
+    ]
+  },
+  {
+    "date": "2025-07-11",
+    "concert_name": "HIGHLIGHT LIVE 2025 [RIDE OR DIE]",
+    "start_hour": "19:00",
+    "audience": 13000,
+    "hours_active": [
+      "19:00",
+      "20:00",
+      "21:00"
+    ]
+  },
+  {
+    "date": "2025-07-18",
+    "concert_name": "2025 MONSTA X CONNECT X",
+    "start_hour": "19:00",
+    "audience": 13000,
+    "hours_active": [
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00",
+      "23:00"
+    ]
+  },
+  {
+    "date": "2025-07-19",
+    "concert_name": "2025 MONSTA X CONNECT X",
+    "start_hour": "17:00",
+    "audience": 13000,
+    "hours_active": [
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00"
+    ]
+  },
+  {
+    "date": "2025-07-26",
+    "concert_name": "BOYNEXTDOOR TOUR [KNOCK ON Vol.1] FINAL",
+    "start_hour": "17:00",
+    "audience": 12218,
+    "hours_active": [
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00"
+    ]
+  },
+  {
+    "date": "2025-07-27",
+    "concert_name": "BOYNEXTDOOR TOUR [KNOCK ON Vol.1] FINAL",
+    "start_hour": "16:00",
+    "audience": 12218,
+    "hours_active": [
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00"
+    ]
+  },
+  {
+    "date": "2025-08-03",
+    "concert_name": "2025 WayV Concert Tour [NO Way OUT] in SEOUL",
+    "start_hour": "15:00",
+    "audience": 15160,
+    "hours_active": [
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00"
+    ]
+  },
+  {
+    "date": "2025-08-08",
+    "concert_name": "THE BOYZ〈THE BLAZE〉WORLD TOUR in SEOUL",
+    "start_hour": "19:00",
+    "audience": 9000,
+    "hours_active": [
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00"
+    ]
+  },
+  {
+    "date": "2025-08-15",
+    "concert_name": "2025 PLAVE Asia Tour ［DASH: Quantum Leap］ in Seoul",
+    "start_hour": "19:00",
+    "audience": 9600,
+    "hours_active": [
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00",
+      "23:00"
+    ]
+  },
+  {
+    "date": "2025-08-22",
+    "concert_name": "SUPER JUNIOR 20th Anniversary TOUR 〈SUPER SHOW 10〉 in SEOUL",
+    "start_hour": "19:00",
+    "audience": 6000,
+    "hours_active": [
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00",
+      "23:00"
+    ]
+  },
+  {
+    "date": "2025-08-23",
+    "concert_name": "SUPER JUNIOR 20th Anniversary TOUR 〈SUPER SHOW 10〉 in SEOUL",
+    "start_hour": "17:00",
+    "audience": 6000,
+    "hours_active": [
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00"
+    ]
+  },
+  {
+    "date": "2025-08-29",
+    "concert_name": "2025 aespa LIVE TOUR - SYNK : aeXIS LINE",
+    "start_hour": "19:00",
+    "audience": 9500,
+    "hours_active": [
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00"
+    ]
+  },
+  {
+    "date": "2025-08-30",
+    "concert_name": "2025 aespa LIVE TOUR - SYNK : aeXIS LINE",
+    "start_hour": "17:00",
+    "audience": 12200,
+    "hours_active": [
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00"
+    ]
+  },
+  {
+    "date": "2025-08-31",
+    "concert_name": "2025 aespa LIVE TOUR - SYNK : aeXIS LINE",
+    "start_hour": "17:00",
+    "audience": 12200,
+    "hours_active": [
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00"
+    ]
+  },
+  {
+    "date": "2025-09-06",
+    "concert_name": "Someday Festival 2025 - week 1",
+    "start_hour": "11:00",
+    "audience": 5667,
+    "hours_active": [
+      "11:00",
+      "12:00",
+      "13:00",
+      "14:00",
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00"
+    ]
+  },
+  {
+    "date": "2025-09-07",
+    "concert_name": "Someday Festival 2025 - week 1",
+    "start_hour": "11:00",
+    "audience": 5666,
+    "hours_active": [
+      "11:00",
+      "12:00",
+      "13:00",
+      "14:00",
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00"
+    ]
+  },
+  {
+    "date": "2025-09-13",
+    "concert_name": "KB 조이올팍 페스티벌 2025",
+    "start_hour": "16:00",
+    "audience": 14696,
+    "hours_active": [
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00"
+    ]
+  },
+  {
+    "date": "2025-09-14",
+    "concert_name": "KB 조이올팍 페스티벌 2025",
+    "start_hour": "15:00",
+    "audience": 14696,
+    "hours_active": [
+      "15:00",
+      "16:00"
+    ]
+  },
+  {
+    "date": "2025-10-03",
+    "concert_name": "허용별 콘서트 : 보컬 전쟁 시즌2 The War of Vocalists II - 서울 앵콜",
+    "start_hour": "13:00",
+    "audience": 2600,
+    "hours_active": [
+      "13:00",
+      "14:00",
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00"
+    ]
+  },
+  {
+    "date": "2025-10-10",
+    "concert_name": "2025-26 TREASURE TOUR［PULSE ON］IN SEOUL",
+    "start_hour": "18:00",
+    "audience": 8560,
+    "hours_active": [
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00"
+    ]
+  },
+  {
+    "date": "2025-10-11",
+    "concert_name": "2025 쎄시봉 ［The Last］ 콘서트 - 서울",
+    "start_hour": "15:00",
+    "audience": 2410,
+    "hours_active": [
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00"
+    ]
+  },
+  {
+    "date": "2025-10-12",
+    "concert_name": "2025 쎄시봉 ［The Last］ 콘서트 - 서울",
+    "start_hour": "13:00",
+    "audience": 2410,
+    "hours_active": [
+      "13:00",
+      "14:00",
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00"
+    ]
+  },
+  {
+    "date": "2025-10-17",
+    "concert_name": "비보쇼 with Friends",
+    "start_hour": "19:00",
+    "audience": 2833,
+    "hours_active": [
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00"
+    ]
+  },
+  {
+    "date": "2025-10-18",
+    "concert_name": "그랜드 민트 페스티벌 2025",
+    "start_hour": "09:00",
+    "audience": 15000,
+    "hours_active": [
+      "09:00",
+      "10:00",
+      "11:00",
+      "12:00",
+      "13:00",
+      "14:00",
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00",
+      "23:00"
+    ]
+  },
+  {
+    "date": "2025-10-19",
+    "concert_name": "그랜드 민트 페스티벌 2025",
+    "start_hour": "09:00",
+    "audience": 15000,
+    "hours_active": [
+      "09:00",
+      "10:00",
+      "11:00",
+      "12:00",
+      "13:00",
+      "14:00",
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00",
+      "23:00"
+    ]
+  },
+  {
+    "date": "2025-10-26",
+    "concert_name": "NEXZ SPECIAL CONCERT〈ONE BEAT〉",
+    "start_hour": "16:00",
+    "audience": 2496,
+    "hours_active": [
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00"
+    ]
+  },
+  {
+    "date": "2025-11-01",
+    "concert_name": "IVE WORLD TOUR [SHOW WHAT I AM]",
+    "start_hour": "17:00",
+    "audience": 13450,
+    "hours_active": [
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00"
+    ]
+  },
+  {
+    "date": "2025-11-08",
+    "concert_name": "뮤지컬 〈빨래〉 20주년 콘서트",
+    "start_hour": "14:00",
+    "audience": 926,
+    "hours_active": [
+      "14:00",
+      "15:00",
+      "16:00"
+    ]
+  },
+  {
+    "date": "2025-11-23",
+    "concert_name": "2025 이승철 콘서트 <오케스트락3> 서울공연",
+    "start_hour": "17:00",
+    "audience": 12600,
+    "hours_active": [
+      "17:00"
+    ]
+  },
+  {
+    "date": "2025-12-05",
+    "concert_name": "2025 god CONCERT < ICONIC BOX >",
+    "start_hour": "19:00",
+    "audience": 20004,
+    "hours_active": [
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00"
+    ]
+  },
+  {
+    "date": "2025-12-06",
+    "concert_name": "2025 god CONCERT < ICONIC BOX >",
+    "start_hour": "17:00",
+    "audience": 23004,
+    "hours_active": [
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00"
+    ]
+  },
+  {
+    "date": "2025-12-07",
+    "concert_name": "2025 손태진 전국투어 콘서트 〈It's Son Time〉",
+    "start_hour": "15:00",
+    "audience": 3000,
+    "hours_active": [
+      "15:00",
+      "16:00",
+      "17:00"
+    ]
+  },
+  {
+    "date": "2026-12-04",
+    "concert_name": "2026 TOMORROW X TOGETHER WORLD TOUR",
+    "start_hour": "19:00",
+    "audience": 14000,
+    "hours_active": [
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00"
+    ],
+    "dummy": true
+  },
+  {
+    "date": "2026-12-05",
+    "concert_name": "2026 TOMORROW X TOGETHER WORLD TOUR",
+    "start_hour": "17:00",
+    "audience": 14000,
+    "hours_active": [
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00"
+    ],
+    "dummy": true
+  },
+  {
+    "date": "2026-12-11",
+    "concert_name": "2026 SEVENTEEN WORLD TOUR [RIGHT HERE]",
+    "start_hour": "19:00",
+    "audience": 23000,
+    "hours_active": [
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00"
+    ],
+    "dummy": true
+  },
+  {
+    "date": "2026-12-12",
+    "concert_name": "2026 SEVENTEEN WORLD TOUR [RIGHT HERE]",
+    "start_hour": "17:00",
+    "audience": 23000,
+    "hours_active": [
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00"
+    ],
+    "dummy": true
+  },
+  {
+    "date": "2026-12-18",
+    "concert_name": "2026 아이유 콘서트 THE GOLDEN HOUR",
+    "start_hour": "19:00",
+    "audience": 11000,
+    "hours_active": [
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00"
+    ],
+    "dummy": true
+  },
+  {
+    "date": "2026-12-19",
+    "concert_name": "2026 아이유 콘서트 THE GOLDEN HOUR",
+    "start_hour": "17:00",
+    "audience": 11000,
+    "hours_active": [
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00"
+    ],
+    "dummy": true
+  },
+  {
+    "date": "2026-12-25",
+    "concert_name": "2026 버스커버스커 크리스마스 스페셜",
+    "start_hour": "18:00",
+    "audience": 7000,
+    "hours_active": [
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00"
+    ],
+    "dummy": true
+  }
+]

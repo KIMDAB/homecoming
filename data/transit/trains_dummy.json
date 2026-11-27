@@ -1,0 +1,50 @@
+{
+  "note": "TAGO API 연결 전 더미 시간표. 평일 기준 대표 편성.",
+  "suseo": [
+    {"dep": "2100", "dest": "부산", "arr": "2314", "type": "SRT", "dummy": true},
+    {"dep": "2130", "dest": "부산", "arr": "2344", "type": "SRT", "dummy": true},
+    {"dep": "2200", "dest": "부산", "arr": "2359", "type": "SRT", "dummy": true},
+    {"dep": "2230", "dest": "부산", "arr": "0029", "type": "SRT", "dummy": true},
+    {"dep": "2100", "dest": "대전", "arr": "2142", "type": "SRT", "dummy": true},
+    {"dep": "2130", "dest": "대전", "arr": "2212", "type": "SRT", "dummy": true},
+    {"dep": "2200", "dest": "대전", "arr": "2242", "type": "SRT", "dummy": true},
+    {"dep": "2230", "dest": "대전", "arr": "2312", "type": "SRT", "dummy": true},
+    {"dep": "2300", "dest": "대전", "arr": "2342", "type": "SRT", "dummy": true},
+    {"dep": "2100", "dest": "광주송정", "arr": "2254", "type": "SRT", "dummy": true},
+    {"dep": "2140", "dest": "광주송정", "arr": "2334", "type": "SRT", "dummy": true},
+    {"dep": "2210", "dest": "광주송정", "arr": "0004", "type": "SRT", "dummy": true},
+    {"dep": "2110", "dest": "동대구", "arr": "2231", "type": "SRT", "dummy": true},
+    {"dep": "2150", "dest": "동대구", "arr": "2311", "type": "SRT", "dummy": true},
+    {"dep": "2240", "dest": "동대구", "arr": "0001", "type": "SRT", "dummy": true}
+  ],
+  "dongseoul": [
+    {"dep": "2100", "dest": "부산", "arr": "2400", "type": "고속버스", "dummy": true},
+    {"dep": "2130", "dest": "부산", "arr": "0030", "type": "고속버스", "dummy": true},
+    {"dep": "2200", "dest": "부산", "arr": "0100", "type": "고속버스", "dummy": true},
+    {"dep": "2230", "dest": "부산", "arr": "0130", "type": "고속버스", "dummy": true},
+    {"dep": "2100", "dest": "대전", "arr": "2230", "type": "고속버스", "dummy": true},
+    {"dep": "2130", "dest": "대전", "arr": "2300", "type": "고속버스", "dummy": true},
+    {"dep": "2200", "dest": "대전", "arr": "2330", "type": "고속버스", "dummy": true},
+    {"dep": "2240", "dest": "대전", "arr": "0010", "type": "고속버스", "dummy": true},
+    {"dep": "2100", "dest": "광주", "arr": "2400", "type": "고속버스", "dummy": true},
+    {"dep": "2150", "dest": "광주", "arr": "0050", "type": "고속버스", "dummy": true},
+    {"dep": "2100", "dest": "대구", "arr": "2340", "type": "고속버스", "dummy": true},
+    {"dep": "2140", "dest": "대구", "arr": "0020", "type": "고속버스", "dummy": true},
+    {"dep": "2210", "dest": "대구", "arr": "0050", "type": "고속버스", "dummy": true}
+  ],
+  "seoul": [
+    {"dep": "2100", "dest": "부산", "arr": "2334", "type": "KTX", "dummy": true},
+    {"dep": "2140", "dest": "부산", "arr": "2404", "type": "KTX", "dummy": true},
+    {"dep": "2100", "dest": "대전", "arr": "2148", "type": "KTX", "dummy": true},
+    {"dep": "2130", "dest": "대전", "arr": "2218", "type": "KTX", "dummy": true},
+    {"dep": "2200", "dest": "대전", "arr": "2248", "type": "KTX", "dummy": true},
+    {"dep": "2100", "dest": "광주송정", "arr": "2320", "type": "KTX", "dummy": true},
+    {"dep": "2150", "dest": "광주송정", "arr": "0010", "type": "KTX", "dummy": true}
+  ],
+  "yongsan": [
+    {"dep": "2110", "dest": "부산", "arr": "2344", "type": "KTX", "dummy": true},
+    {"dep": "2150", "dest": "부산", "arr": "0014", "type": "KTX", "dummy": true},
+    {"dep": "2110", "dest": "목포", "arr": "2358", "type": "KTX", "dummy": true},
+    {"dep": "2140", "dest": "여수엑스포", "arr": "0028", "type": "KTX", "dummy": true}
+  ]
+}
