@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
 <title>올팍 귀가시계</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -159,7 +161,7 @@ let selConcert = null, selStation = null;
 async function loadAll() {
   // JSON 파일 로드 (로컬 서버 필요) — 실패 시 더미 사용
   const load = async (path, fallback) => {
-    try { return await (await fetch(path)).json(); }
+    try { return await (await fetch(path, { cache: 'no-store' })).json(); }
     catch { return fallback; }
   };
 
@@ -184,10 +186,10 @@ const DUMMY_CONCERTS = [
   { date: "2025-12-07", concert_name: "2025 손태진 전국투어 콘서트",          start_hour: "15:00", audience: 3000  },
 ];
 const DUMMY_STATIONS = [
-  { id: "suseo",     name: "수서역",       type: "SRT",   travel_min: 18 },
-  { id: "dongseoul", name: "동서울터미널",  type: "고속버스", travel_min: 32 },
-  { id: "seoul",     name: "서울역",       type: "KTX",   travel_min: 42 },
-  { id: "yongsan",   name: "용산역",       type: "KTX",   travel_min: 38 },
+  { id: "suseo",     name: "수서역",      type: "SRT",    base_travel_min: 42, congestion_slope: 0.7 },
+  { id: "dongseoul", name: "동서울터미널", type: "고속버스", base_travel_min: 37, congestion_slope: 0.7 },
+  { id: "seoul",     name: "서울역",      type: "KTX",    base_travel_min: 65, congestion_slope: 0.7 },
+  { id: "yongsan",   name: "용산역",      type: "KTX",    base_travel_min: 58, congestion_slope: 0.7 },
 ];
 const DUMMY_TIMETABLE = {
   KSPO_DOME: {
@@ -217,22 +219,32 @@ function calcExit(audience) {
     p75: Math.round(f.intercept_p75 + a * f.slope_p75),
   };
 }
+function calcTravel(station, audience) {
+  const a = (audience || 0) / 1000;
+  const base = station.base_travel_min ?? station.travel_min ?? 30;
+  const slope = station.congestion_slope ?? 0;
+  return Math.round(base + a * slope);
+}
 function predict(concert, station) {
   const t = (TIMETABLE.KSPO_DOME || DUMMY_TIMETABLE.KSPO_DOME).default;
-  const exit = calcExit(concert.audience);
-  const start = toMin(concert.start_hour);
-  const travel = station.travel_min;
+  const exit   = calcExit(concert.audience);
+  const travel = calcTravel(station, concert.audience);
+  const start  = toMin(concert.start_hour);
+  const endMin = { p25: t.end_p25, p75: t.end_p75 };
   return {
-    end_early:     toHHMM(start + t.end_p25),
-    end_late:      toHHMM(start + t.end_p75),
-    exit_early:    toHHMM(start + t.end_p25 + exit.p25),
-    exit_late:     toHHMM(start + t.end_p75 + exit.p75),
-    arr_early:     toHHMM(start + t.end_p25 + exit.p25 + travel),
-    arr_late:      toHHMM(start + t.end_p75 + exit.p75 + travel),
-    arr_early_min: start + t.end_p25 + exit.p25 + travel,
-    arr_late_min:  start + t.end_p75 + exit.p75 + travel,
+    end_early:     toHHMM(start + endMin.p25),
+    end_late:      toHHMM(start + endMin.p75),
+    exit_early:    toHHMM(start + endMin.p25 + exit.p25),
+    exit_late:     toHHMM(start + endMin.p75 + exit.p75),
+    arr_early:     toHHMM(start + endMin.p25 + exit.p25 + travel),
+    arr_late:      toHHMM(start + endMin.p75 + exit.p75 + travel),
+    arr_early_min: start + endMin.p25 + exit.p25 + travel,
+    arr_late_min:  start + endMin.p75 + exit.p75 + travel,
     exit_min_p25:  exit.p25,
     exit_min_p75:  exit.p75,
+    travel_min:    travel,
+    end_min_p25:   endMin.p25,
+    end_min_p75:   endMin.p75,
   };
 }
 
@@ -273,7 +285,7 @@ function renderStations() {
     btn.innerHTML = `
       <div class="station-name">${s.name}</div>
       <div class="station-type">${s.type}</div>
-      <div class="station-travel">🚇 올림픽공원에서 약 ${s.travel_min}분</div>`;
+      <div class="station-travel">🚇 올림픽공원에서 약 ${s.base_travel_min ?? s.travel_min}분~</div>`;
     btn.onclick = () => selectStation(i, btn);
     el.appendChild(btn);
   });
@@ -304,7 +316,7 @@ function renderTimeline() {
       <div class="tl-dot"></div>
       <div class="tl-label">공연 종료 예상</div>
       <div class="tl-time">${p.end_early} <span>~ ${p.end_late}</span></div>
-      <div class="tl-range">공연 시작 후 약 2시간~2시간 20분</div>
+      <div class="tl-range">공연 시작 후 약 ${Math.floor(p.end_min_p25/60)}시간 ${p.end_min_p25%60}분 ~ ${Math.floor(p.end_min_p75/60)}시간 ${p.end_min_p75%60}분</div>
     </div>
     <div class="tl-row">
       <div class="tl-dot"></div>
@@ -316,7 +328,7 @@ function renderTimeline() {
       <div class="tl-dot arrival"></div>
       <div class="tl-label">${selStation.name} 도착 예상</div>
       <div class="tl-time" style="color:#00a854">${p.arr_early} <span style="color:#00a854">~ ${p.arr_late}</span></div>
-      <div class="tl-range">올림픽공원 → ${selStation.name} 약 ${selStation.travel_min}분</div>
+      <div class="tl-range">올림픽공원 → ${selStation.name} 혼잡 반영 약 ${p.travel_min}분</div>
     </div>`;
 }
 
@@ -336,7 +348,7 @@ function doJudge() {
     desc = `승차권 출발(${toHHMM(dep)})이 역 도착 예상(${p.arr_early}~) 보다 이릅니다. 숙박 또는 다음 편을 권장합니다.`;
   } else {
     verdict = '빠듯'; color = '빠듯';
-    const needLeave = toHHMM(dep - selStation.travel_min - 10);
+    const needLeave = toHHMM(dep - p.travel_min - 10);
     desc = `공연 종료 전 약 <strong>${needLeave}</strong>쯤 자리에서 나와야 합니다. 앵콜 전 퇴장이 필요할 수 있습니다.`;
   }
 
